@@ -1,8 +1,8 @@
-"""COKA - CALL OF KIMS ARMY  v1.0.0.5
+"""COKA - CALL OF KIMS ARMY  v1.0.0.6
 An army-camp training shooter: campaign with Ana, a shooting range and COKA ONLINE (bot matches).
 ©2026 EX Inc./HYPERION DIGITAL ©2026"""
 import os, sys, json, math, random, time, threading, traceback
-VERSION = "1.0.0.5"
+VERSION = "1.0.0.6"
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 def A(*p):
     from panda3d.core import Filename
@@ -277,7 +277,7 @@ class App(ShowBase):
         self.sounds = {}; self.load_sounds(); self.voice = None
         self.hud = Hud(self); self.session = None; self.ui = None; self.tab_down = False; self.dt = 0.016
         self.keys_pressed = set()
-        for k in ("space", "c", "control", "r", "g", "v", "q", "f", "l", "1", "2", "wheel_up", "wheel_down", "mouse1", "escape", "enter", "tab", "tab-up"):
+        for k in ("space", "c", "control", "r", "g", "v", "q", "f", "l", "1", "2", "wheel_up", "wheel_down", "mouse1", "escape", "e", "enter", "tab", "tab-up"):
             self.accept(k, self.on_key, [k])
         self.taskMgr.add(self.loop, "loop"); self.taskMgr.add(self.fit_ui, "fit_ui", sort=45)
         self.accept("window-event", self.on_window)
@@ -502,9 +502,11 @@ void main() {
         if k in ("wheel_up", "wheel_down") and self.ui is not None: self.menu_wheel(-1 if k == "wheel_up" else 1); return
         if k == "tab": self.tab_down = True; return
         if k == "tab-up": self.tab_down = False; return
-        if k == "escape":
+        if k == "e":      # E opens / closes the pause menu (Esc is reserved for the store overlay)
             if self.session and not self.session.over: self.pause(not self.session.paused)
-            elif self.ui_back: self.ui_back()
+            return
+        if k == "escape":      # Esc no longer pauses; it only goes back in menus
+            if self.ui_back: self.ui_back()
             return
         if k == "enter" and self.ui_enter: self.ui_enter(); return
         self.keys_pressed.add(k)
@@ -770,7 +772,7 @@ void main() {
         done = len(self.profile["done"])
         OnscreenText(parent=ui, text="Campaign %d / 6   |   Range best %d" % (done, self.profile.get("range_best", 0)), pos=(x, -0.5), scale=0.036, fg=DIM, align=TextNode.A_left, font=self.fontp)
         OnscreenText(parent=ui, text="WASD move  |  Mouse aim  |  LMB fire  |  RMB aim down sights  |  Shift sprint  |  C crouch (slide while sprinting)\n"
-                     "Space jump  |  R reload  |  G grenade  |  V knife  |  F use  |  1/2 weapons  |  Tab scoreboard  |  Esc pause",
+                     "Space jump  |  R reload  |  G grenade  |  V knife  |  F use  |  1/2 weapons  |  Tab scoreboard  |  E pause",
                      pos=(x, -0.62), scale=0.034, fg=DIM, align=TextNode.A_left, font=self.fontp)
         if self.upd_text: OnscreenText(parent=ui, text=self.upd_text, pos=(x, -0.8), scale=0.034, fg=GOLD, align=TextNode.A_left, font=self.font)
         self.ui_back = None; self.ui_enter = None
@@ -921,7 +923,7 @@ void main() {
         if s.mode == "mission": items.append(("RESTART CHECKPOINT", lambda: (self.pause(False), s.start_stage(s.stage, restart=True))))
         items += [("SETTINGS", lambda: self.settings_menu(back_here)), ("QUIT TO MENU", lambda: (self.end_session(), self.main_menu()))]
         for i, (t, c) in enumerate(items): self.btn(ui, t, c, (0, 0, 0.25 - i * 0.13), w=0.8)
-        self.ui_back = lambda: self.pause(False)
+        self.ui_back = None      # Esc no longer resumes; press E (or RESUME)
 
     def quit_game(self):
         self.save_profile(); self.userExit()

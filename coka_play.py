@@ -220,7 +220,7 @@ class Session:
         m = self.mode
         if m == "range":
             self.spawn_player(*self.world.spots["range"], -90)
-            self.make_range(); self.objective = "FREE FIRE: shoot the pop-up targets. Esc for menu."
+            self.make_range(); self.objective = "FREE FIRE: shoot the pop-up targets. E for menu."
         elif m in ("tdm", "ffa"):
             self.score = [0, 0]; self.limit = 40 if m == "tdm" else 20; self.tlimit = 480.0
             if m == "tdm":
