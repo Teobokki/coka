@@ -1,13 +1,11 @@
 {
-  "version": "1.0.0.5",
-  "release_url": "https://github.com/Teobokki/coka/releases/tag/v1.0.0.5",
-  "url": "https://github.com/Teobokki/coka/releases/download/v1.0.0.5/COKA-Setup-1.0.0.5.exe",
-  "installer_url": "https://github.com/Teobokki/coka/releases/download/v1.0.0.5/COKA-Setup-1.0.0.5.exe",
-  "full_url": "https://github.com/Teobokki/coka/releases/download/v1.0.0.5/COKA-1.0.0.5-Windows-x64.zip",
-  "portable_url": "https://github.com/Teobokki/coka/releases/download/v1.0.0.5/COKA-Portable.exe",
-  "sha256": "ae5236897abb87d0671d0cfde05695ca4400feb99958598d996cd508490ef0c5",
-  "zip_sha256": "21fa7428e4e31234bd1e492b1c1927384eb1203ffb8fe9ec1fbc906983bc852e",
-  "portable_sha256": "15a3581b5229e9072139ae70d99498cb391046d2956a2aa8c224f7a623e5f0fc",
-  "released": "2026-11-05",
-  "notes": "Skip press-start / splash title screen; launch lands straight on the main menu. Poster remains the menu background."
+  "version": "1.0.0.6",
+  "release_url": "https://github.com/Teobokki/coka/releases/tag/v1.0.0.6",
+  "url": "https://github.com/Teobokki/coka/releases/download/v1.0.0.6/COKA-Setup-1.0.0.6.exe",
+  "installer_url": "https://github.com/Teobokki/coka/releases/download/v1.0.0.6/COKA-Setup-1.0.0.6.exe",
+  "portable_url": "https://github.com/Teobokki/coka/releases/download/v1.0.0.6/COKA-Portable.exe",
+  "sha256": "c750073d4f3722088a0910ddd0662f93d4e5ec1e1d1ce028c3e707cdf9905321",
+  "portable_sha256": "635d4003bc939c5ef222a4185b04ee5ef2c0307ca8aeb6f1b6484ced8e512c8b",
+  "released": "2026-12-14",
+  "notes": "E now opens the pause menu (press E again to resume). Esc no longer pauses: it is reserved for the HYPERION DIGITAL EX in-game overlay and still closes menus, phone and other windows. No other key used E, so nothing moved. Esc no longer resumes from the pause menu: press E or RESUME. The range objective text says E for menu. Controls and on-screen hints updated."
 }
